@@ -1,0 +1,16 @@
+/target/
+/dist/
+
+/.idea/
+.DS_Store
+__pycache__/
+*.py[co]
+
+mail.sqlite3
+mail.sqlite3-*
+.init.lock
+.install.lock
+.endpoint-*.lock
+.handoff-*.lock
+.run-*.lock
+.wake-*.lock

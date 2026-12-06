@@ -1,0 +1,23 @@
+#!/bin/sh
+set -eu
+
+supports_request() {
+    while [ "$#" -gt 0 ]; do
+        case "$1" in
+            --json|--all|--session=*) shift ;;
+            --session) [ "$#" -ge 2 ] || return 0; shift 2 ;;
+            switch|resume) "$binary" "$1" --help >/dev/null 2>&1; return ;;
+            *) return 0 ;;
+        esac
+    done
+}
+
+binary="$HOME/.local/bin/dm"
+if [ ! -x "$binary" ]; then
+    binary=$(command -v dm || true)
+fi
+if [ -n "$binary" ] && supports_request "$@"; then
+    exec "$binary" "$@"
+fi
+sh "$(dirname "$0")/install.sh" --cli-only >&2
+exec "$HOME/.local/bin/dm" "$@"
