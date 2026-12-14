@@ -104,6 +104,29 @@ fn fresh_run_has_its_own_mailbox_and_resume_has_one_live_owner() {
 }
 
 #[test]
+fn run_child_does_not_inherit_the_parent_orca_pane() {
+    let root = tempdir().unwrap();
+    let child = [
+        "run",
+        "--name",
+        "worker",
+        "--",
+        env!("CARGO_BIN_EXE_dm"),
+        "--json",
+        "connect",
+    ];
+    let result = output(
+        dm(root.path(), &child)
+            .env("ORCA_TERMINAL_HANDLE", "term_parent")
+            .env("ORCA_PANE_KEY", "tab:parent")
+            .env("ORCA_AGENT_PANE", "tab:parent"),
+    );
+    assert!(result.status.success(), "{result:?}");
+    let receipt: Value = serde_json::from_slice(&result.stdout).unwrap();
+    assert_eq!(receipt["name"], "worker");
+}
+
+#[test]
 fn launch_error_and_child_termination_release_the_mailbox() {
     let root = tempdir().unwrap();
     let id = connect(root.path());

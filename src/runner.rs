@@ -169,7 +169,8 @@ pub fn run(
         "CODEX_TOOL_CALL_ID",
         "ORCA_AGENT_SESSION_ID",
         "ORCA_TERMINAL_HANDLE",
-        "ORCA_PANE_ID",
+        "ORCA_PANE_KEY",
+        "ORCA_AGENT_PANE",
     ] {
         child.env_remove(key);
     }
