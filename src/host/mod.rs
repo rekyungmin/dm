@@ -143,7 +143,7 @@ pub fn current(hook: Option<&Value>) -> Result<Vec<Host>> {
     let cwd = env::current_dir()?.to_string_lossy().into_owned();
     let owner = orca::Owner::from_env()?;
     let orca = if owner.is_present() {
-        Some(orca::current(&owner))
+        Some(orca::current_for(&owner, native))
     } else {
         None
     };

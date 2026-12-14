@@ -321,11 +321,11 @@ impl Snapshot {
             && owner.terminal.is_some()
             && owner.pane.is_some()
             && candidate.kind == "terminal"
-            && candidate.host.provider == "codex"
             && candidate.has_terminal_incarnation
             && candidate.host.route.is_some()
             && candidate.native_id.is_none()
-            && let Some(("codex", id)) = native
+            && let Some((provider, id)) = native
+            && candidate.host.provider == provider
             && let Some(runtime) = self.runtime.as_deref()
             && let Some(orca_id) = candidate.host.alias.strip_prefix("orca/")
             && orca_identity::confirms(&binary(), runtime, id, orca_id)
@@ -410,13 +410,6 @@ fn snapshot() -> Result<Snapshot> {
             .push("Orca terminal discovery returned no result".into());
     }
     Ok(snapshot)
-}
-
-pub(super) fn current(owner: &Owner) -> Result<Candidate> {
-    let claude = setting("CLAUDE_CODE_SESSION_ID");
-    let codex = setting("CODEX_THREAD_ID");
-    let native = native_identity(None, claude.as_deref(), codex.as_deref())?;
-    current_for(owner, native)
 }
 
 pub(super) fn current_for(owner: &Owner, native: Option<(&str, &str)>) -> Result<Candidate> {
